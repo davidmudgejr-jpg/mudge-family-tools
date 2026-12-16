@@ -12,7 +12,7 @@ Use the read-only `mudge_setup_doctor` tool from the `mudge_tools` MCP. Do not t
 1. Call `mudge_setup_doctor`. If no Mudge tool is callable in this chat, say so and check the client's MCP list (`/mcp`); a connected CLI does not prove this chat has the tools.
 2. Report the authenticated email, CRM role, device/agent name, and expiry without exposing tokens or secrets.
 3. Summarize every check as pass, warning, or fail.
-4. Confirm explicitly that Mudge Brain is read-only and CRM writes remain preview-confirm only.
+4. Report whether Brain is read-only or supports confirmed business notes. CRM writes remain preview-confirm only.
 5. If a capability is missing, explain the narrow remediation:
    - authentication failure: reconnect through CRM Settings and OAuth;
    - CRM write warning: use a broker/admin account and approve `crm.write.confirmed`;
