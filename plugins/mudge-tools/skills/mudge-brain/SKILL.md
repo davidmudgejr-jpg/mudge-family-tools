@@ -1,11 +1,13 @@
 ---
 name: mudge-brain
-description: "Search prior business knowledge and save requested sourced business notes through authorized Brain connections. Find prior deals, people, companies, properties, conversations and cited zoning code ('what do we know about', 'what happened with', 'do we know anyone at'). Context, never proof of current CRM values. Not for live records (mudge-crm), saved recordings (mudge-conversations) or compiler ops (ship-brain)."
+description: "Search prior business knowledge, advise on owner responses in chat and save requested sourced business notes through authorized Brain connections. Find prior deals, people, companies, properties, conversations and cited zoning code ('what do we know about', 'what happened with', 'do we know anyone at'). Context, never proof of current CRM values. Not for live records (mudge-crm), saved recordings (mudge-conversations) or compiler ops (ship-brain)."
 ---
 
 # Mudge Brain
 
 Use `brain_search`, `entity_page`, and `read_chunk` from the `mudge_tools` MCP. Check live capabilities. Most connections are read-only. Only enabled connections can append business notes.
+
+For owner advice in chat, call `get_owner_guidance` with no arguments on the authorized Mudge Tools connection. If unavailable, say so. Never send or save anything as part of this request.
 
 ## Workflow
 
@@ -36,6 +38,8 @@ Use `brain_search`, `entity_page`, and `read_chunk` from the `mudge_tools` MCP. 
 Use read_chunk to inspect full cited zoning sections and neighboring text. Preserve NOT ANSWER-ELIGIBLE, TABLES UNREVIEWED, CONFLICT and OCR PENDING labels. Use answers start from useMatrix/GIS and lookup_use_determination, never Brain similarity, and stay leads until reviewed current law, parcel map, specific plan and overlays are checked. Unsupported or ambiguous activities yield no determination. Recorded entitlement actions (search_entitlement_cases) apply to their exact parcel, not other parcels; report a machine_read status as "machine-read, not reviewed". When a hit sets source_context_required_before_use, read its full source_context through entity_page before applying that advice.
 
 ## Known failures
+
+See tasks/lessons/ in the source repository for cross-skill cases.
 
 - 2026-10-23: a passed loan date surfaced as a motivated-seller signal with no proof the loan was still open. Report it as history and verify current status before outreach.
 - 2026-08-15: an empty zoning search returned no warning, leaving models to answer from memory. No hits is not an answer; follow the refuse and its named lookup.
